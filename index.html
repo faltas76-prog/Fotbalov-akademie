@@ -215,6 +215,40 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .reset-btn:hover{background:rgba(255,80,80,.2);color:#fff;}
 .footer{text-align:center;color:rgba(255,255,255,.3);font-size:11px;padding-bottom:16px;}
 
+/* PROFILES */
+.profiles-bar{display:flex;gap:8px;margin-bottom:13px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none;align-items:center;}
+.profiles-bar::-webkit-scrollbar{display:none;}
+.profile-chip{flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:30px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;font-family:'Nunito',sans-serif;}
+.profile-chip:hover{background:rgba(255,255,255,.18);}
+.profile-chip.active{background:var(--b);border-color:var(--b);color:#fff;box-shadow:0 4px 14px rgba(59,130,246,.4);}
+.add-profile-btn{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:2px dashed rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.5);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.add-profile-btn:hover{border-color:var(--y);color:var(--y);}
+.prof-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:450;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.prof-overlay.open{opacity:1;pointer-events:all;}
+.prof-box{background:#1e3a2e;border:1.5px solid rgba(255,255,255,.15);border-radius:24px;padding:26px 22px;max-width:320px;width:90%;transform:scale(.85);transition:transform .4s cubic-bezier(.34,1.56,.64,1);position:relative;}
+.prof-overlay.open .prof-box{transform:scale(1);}
+.prof-title{font-family:'Baloo 2',cursive;font-size:18px;font-weight:800;color:var(--y);margin-bottom:16px;}
+.prof-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.7);font-size:13px;cursor:pointer;}
+.avatar-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.avatar-opt{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.avatar-opt.sel{border-color:var(--y);background:rgba(251,191,36,.2);}
+.prof-name-input{width:100%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 14px;color:#fff;font-size:14px;font-weight:800;font-family:'Nunito',sans-serif;outline:none;margin-bottom:12px;}
+.prof-name-input::placeholder{color:rgba(255,255,255,.35);}
+.prof-btn-row{display:flex;gap:8px;}
+.prof-save-btn{flex:1;padding:11px;border-radius:11px;border:none;background:var(--g);color:#fff;font-size:14px;font-weight:900;font-family:'Nunito',sans-serif;cursor:pointer;}
+.prof-del-btn{padding:11px 14px;border-radius:11px;border:none;background:#fee2e2;color:#b91c1c;font-size:14px;font-weight:900;font-family:'Nunito',sans-serif;cursor:pointer;}
+/* BACKUP */
+.backup-row{display:flex;gap:8px;margin-top:6px;}
+.backup-btn{flex:1;padding:11px 8px;border-radius:12px;border:none;color:#fff;font-size:12px;font-weight:900;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px;}
+.backup-btn:hover{transform:translateY(-1px);}
+.backup-btn.export{background:linear-gradient(135deg,#0ea5e9,#0284c7);box-shadow:0 3px 12px rgba(14,165,233,.3);}
+.backup-btn.imp{background:linear-gradient(135deg,#8b5cf6,#7c3aed);box-shadow:0 3px 12px rgba(139,92,246,.3);}
+.storage-info{background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;margin-top:10px;}
+.storage-lbl{display:flex;justify-content:space-between;color:rgba(255,255,255,.5);font-size:10px;font-weight:800;margin-bottom:5px;}
+.storage-bar{height:6px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.storage-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#22c55e,#eab308);transition:width .5s;}
+.backup-note{color:rgba(255,255,255,.35);font-size:10px;font-weight:700;margin-top:7px;text-align:center;line-height:1.5;}
+
 /* SVG ANIM KEYFRAMES */
 @keyframes capStep{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-9px)}}
 .cap-r{animation:capStep .6s steps(1) infinite;transform-origin:50% 80%;}
@@ -258,6 +292,9 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
   <button class="parent-btn" id="parentBtn" onclick="handleParentClick()">⚙️ Rodič</button>
 </div>
 
+<!-- PROFILES BAR -->
+<div class="profiles-bar" id="profilesBar"></div>
+
 <!-- BELT PANEL -->
 <div class="belt-panel">
   <div class="belt-row">
@@ -286,6 +323,13 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
   <div class="pp-section">
     <div class="pp-section-title">📊 Statistiky hráče</div>
     <div class="pp-grid" id="ppStats"></div>
+  </div>
+
+  <!-- Profiles -->
+  <div class="pp-section">
+    <div class="pp-section-title">👥 Správa hráčů</div>
+    <div class="custom-list" id="ppProfilesList"></div>
+    <button class="add-btn" style="margin-top:8px" onclick="openProfEditor()">➕ Přidat hráče</button>
   </div>
 
   <!-- Settings -->
@@ -356,6 +400,32 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
     </div>
     <input type="hidden" id="fEditId">
     <button class="add-btn" id="addBtn" onclick="saveCustomExercise()">➕ Přidat cvičení</button>
+  </div>
+
+  <!-- BACKUP & DATA -->
+  <div class="pp-section" style="margin-top:6px">
+    <div class="pp-section-title">💾 Data &amp; Záloha</div>
+    <div class="backup-row">
+      <button class="backup-btn export" onclick="exportData()">⬇️ Exportovat zálohu</button>
+      <button class="backup-btn imp" onclick="document.getElementById('importFile').click()">⬆️ Obnovit zálohu</button>
+    </div>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+    <div class="storage-info" id="storageInfo"></div>
+    <div class="backup-note">Export stáhne soubor .json se všemi daty.<br>Import přepíše stávající data – nejprve si exportuj zálohu.</div>
+  </div>
+</div>
+
+<!-- PROFILE EDITOR -->
+<div class="prof-overlay" id="profOverlay" onclick="profBgClose(event)">
+  <div class="prof-box">
+    <button class="prof-close" onclick="closeProfEditor()">✕</button>
+    <div class="prof-title" id="profTitle">👤 Nový hráč</div>
+    <div class="avatar-grid" id="avatarGrid"></div>
+    <input class="prof-name-input" id="profNameInput" placeholder="Jméno hráče" maxlength="16">
+    <div class="prof-btn-row">
+      <button class="prof-save-btn" onclick="saveProfile()">✅ Uložit</button>
+      <button class="prof-del-btn" id="profDelBtn" onclick="deleteProfile()" style="display:none">🗑️</button>
+    </div>
   </div>
 </div>
 
@@ -570,13 +640,261 @@ const exercises=[
 ];
 
 // ══════════════════════════════════════════
-//  STATE
+//  PROFILES SYSTEM
+// ══════════════════════════════════════════
+const AVATARS = ['⚽','🦁','🐯','🦊','🐺','🦅','🐬','🦄','🔥','⭐','🏆','💪'];
+
+function defaultProfile(id, name='Hráč 1', avatar='⚽'){
+  return {id, name, avatar, xp:0, completed:[], badges:[], customExercises:[]};
+}
+
+function loadProfiles(){
+  try{ return JSON.parse(localStorage.getItem('fc_profiles')) || null; } catch(e){ return null; }
+}
+function saveProfiles(ps){ localStorage.setItem('fc_profiles', JSON.stringify(ps)); }
+
+// Migrate old single-profile data if exists
+function migrateIfNeeded(){
+  if(localStorage.getItem('fc_profiles')) return;
+  const oldDone  = JSON.parse(localStorage.getItem('fc_done')||'[]');
+  const oldXp    = parseInt(localStorage.getItem('fc_xp')||'0');
+  const oldBadge = JSON.parse(localStorage.getItem('fc_badges')||'[]');
+  const oldCust  = JSON.parse(localStorage.getItem('fc_custom')||'[]');
+  const oldName  = localStorage.getItem('fc_name')||'Hráč 1';
+  const p = defaultProfile('p1', oldName, '⚽');
+  p.xp=oldXp; p.completed=oldDone; p.badges=oldBadge; p.customExercises=oldCust;
+  saveProfiles({list:[p], activeId:'p1'});
+}
+
+migrateIfNeeded();
+let profilesData = loadProfiles();
+let activeProfileId = profilesData.activeId || profilesData.list[0].id;
+
+function getActiveProfile(){
+  return profilesData.list.find(p=>p.id===activeProfileId) || profilesData.list[0];
+}
+
+function saveAll(){
+  const p = getActiveProfile();
+  p.xp = xp;
+  p.completed = completed;
+  p.badges = earnedBadges;
+  p.customExercises = customExercises;
+  profilesData.activeId = activeProfileId;
+  saveProfiles(profilesData);
+  localStorage.setItem('fc_settings', JSON.stringify(settings));
+}
+
+// alias
+function save(){ saveAll(); }
+
+// Load active profile into runtime vars
+function loadActiveProfile(){
+  const p = getActiveProfile();
+  xp = p.xp || 0;
+  completed = p.completed || [];
+  earnedBadges = p.badges || [];
+  customExercises = p.customExercises || [];
+  // update name input
+  const ni = document.getElementById('nameInput');
+  if(ni) ni.value = p.name || '';
+}
+
+// ──────────────────────────────────────────
+//  PROFILES UI
+// ──────────────────────────────────────────
+function renderProfilesBar(){
+  const bar = document.getElementById('profilesBar');
+  bar.innerHTML = profilesData.list.map(p=>`
+    <button class="profile-chip ${p.id===activeProfileId?'active':''}"
+      onclick="switchProfile('${p.id}')"
+      ondblclick="openProfEditor('${p.id}')">
+      <span>${p.avatar}</span><span>${p.name}</span>
+    </button>`).join('')
+  + `<button class="add-profile-btn" onclick="${parentMode?'openProfEditor()':'requireParentForProfile()'}" title="Přidat hráče">+</button>`;
+}
+
+function requireParentForProfile(){
+  alert('🔒 Pro přidání hráče otevři Rodičovský mód (⚙️ Rodič).');
+}
+
+function switchProfile(id){
+  if(id===activeProfileId) return;
+  SFX.click();
+  saveAll(); // save current before switching
+  activeProfileId = id;
+  profilesData.activeId = id;
+  loadActiveProfile();
+  saveProfiles(profilesData);
+  checkBadges();
+  renderProfilesBar();
+  renderTabs();
+  renderExercises();
+  updateBeltPanel();
+  if(parentMode) updateParentStats();
+}
+
+let profEditingId = null;
+let selectedAvatar = '⚽';
+
+function openProfEditor(id){
+  SFX.click();
+  profEditingId = id || null;
+  const avatarGrid = document.getElementById('avatarGrid');
+  avatarGrid.innerHTML = AVATARS.map(a=>`
+    <div class="avatar-opt ${a===selectedAvatar?'sel':''}" onclick="selectAvatar('${a}')">${a}</div>`).join('');
+  const existing = id ? profilesData.list.find(p=>p.id===id) : null;
+  if(existing){
+    document.getElementById('profTitle').textContent = '✏️ Upravit hráče';
+    document.getElementById('profNameInput').value = existing.name;
+    selectedAvatar = existing.avatar;
+    document.getElementById('profDelBtn').style.display = profilesData.list.length>1?'block':'none';
+  } else {
+    document.getElementById('profTitle').textContent = '👤 Nový hráč';
+    document.getElementById('profNameInput').value = '';
+    selectedAvatar = '⚽';
+    document.getElementById('profDelBtn').style.display = 'none';
+  }
+  // refresh avatar highlight
+  avatarGrid.querySelectorAll('.avatar-opt').forEach(el=>{
+    el.classList.toggle('sel', el.textContent===selectedAvatar);
+  });
+  document.getElementById('profOverlay').classList.add('open');
+}
+
+function selectAvatar(a){
+  selectedAvatar = a;
+  document.getElementById('avatarGrid').querySelectorAll('.avatar-opt').forEach(el=>{
+    el.classList.toggle('sel', el.textContent===a);
+  });
+}
+
+function saveProfile(){
+  SFX.done();
+  const name = document.getElementById('profNameInput').value.trim() || 'Hráč';
+  if(profEditingId){
+    const p = profilesData.list.find(pr=>pr.id===profEditingId);
+    if(p){ p.name=name; p.avatar=selectedAvatar; }
+    if(profEditingId===activeProfileId){
+      const ni=document.getElementById('nameInput'); if(ni) ni.value=name;
+    }
+  } else {
+    const newId = 'p'+Date.now();
+    profilesData.list.push(defaultProfile(newId, name, selectedAvatar));
+    // switch to new profile
+    saveAll();
+    activeProfileId = newId;
+    loadActiveProfile();
+  }
+  saveProfiles(profilesData);
+  closeProfEditor();
+  renderProfilesBar();
+  renderTabs();
+  renderExercises();
+  updateBeltPanel();
+  if(parentMode) updateParentStats();
+}
+
+function deleteProfile(){
+  if(profilesData.list.length<=1){ alert('Nelze smazat jediný profil.'); return; }
+  if(!confirm('Smazat tohoto hráče? Všechna jeho data budou ztracena.')) return;
+  SFX.error();
+  profilesData.list = profilesData.list.filter(p=>p.id!==profEditingId);
+  if(activeProfileId===profEditingId){
+    activeProfileId = profilesData.list[0].id;
+    loadActiveProfile();
+  }
+  saveProfiles(profilesData);
+  closeProfEditor();
+  renderProfilesBar();
+  renderTabs();
+  renderExercises();
+  updateBeltPanel();
+}
+
+function closeProfEditor(){ document.getElementById('profOverlay').classList.remove('open'); }
+function profBgClose(e){ if(e.target===document.getElementById('profOverlay')) closeProfEditor(); }
+
+// ══════════════════════════════════════════
+//  BACKUP: EXPORT / IMPORT
+// ══════════════════════════════════════════
+function exportData(){
+  SFX.done();
+  saveAll();
+  const payload = {
+    version: 2,
+    exported: new Date().toISOString(),
+    profiles: profilesData,
+    settings,
+    pin: localStorage.getItem('fc_pin')||'1234',
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url;
+  const d=new Date();
+  a.download=`fotbal-akademie-zaloha-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data.profiles || !data.profiles.list) throw new Error('Neplatný soubor');
+      if(!confirm(`Importovat zálohu?\n\nPřepíše všechna stávající data ${data.profiles.list.length} hráče/hráčů.\nVyexportoval/a jsi zálohu napřed?`)) return;
+      profilesData = data.profiles;
+      activeProfileId = profilesData.activeId || profilesData.list[0].id;
+      if(data.settings) { settings=data.settings; localStorage.setItem('fc_settings',JSON.stringify(settings)); }
+      if(data.pin) localStorage.setItem('fc_pin', data.pin);
+      saveProfiles(profilesData);
+      loadActiveProfile();
+      SFX.levelup();
+      checkBadges();
+      renderProfilesBar();
+      renderTabs();
+      renderExercises();
+      updateBeltPanel();
+      if(parentMode){ updateParentStats(); renderCustomList(); }
+      updateStorageInfo();
+      alert('✅ Záloha úspěšně obnovena!');
+    } catch(err){
+      SFX.error();
+      alert('❌ Chyba: Neplatný zálohovací soubor.\n'+err.message);
+    }
+    event.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+function updateStorageInfo(){
+  const el = document.getElementById('storageInfo');
+  if(!el) return;
+  // estimate localStorage usage
+  let total=0;
+  try{ for(let k in localStorage){ if(localStorage.hasOwnProperty(k)) total+=((localStorage[k].length+k.length)*2); } } catch(e){}
+  const kb = (total/1024).toFixed(1);
+  const maxKb = 5120; // ~5MB typical limit
+  const pct = Math.min(100,(total/(maxKb*1024))*100).toFixed(1);
+  const profNames = profilesData.list.map(p=>`${p.avatar} ${p.name}`).join(', ');
+  el.innerHTML=`
+    <div class="storage-lbl"><span>💾 Využití úložiště</span><span>${kb} KB / ~5 MB</span></div>
+    <div class="storage-bar"><div class="storage-fill" style="width:${pct}%"></div></div>
+    <div style="color:rgba(255,255,255,.4);font-size:10px;font-weight:700;margin-top:6px;">
+      👥 Hráči: ${profNames}<br>
+      📅 Data uložena lokálně v prohlížeči
+    </div>`;
+}
+
+// ══════════════════════════════════════════
+//  STATE (runtime vars loaded from active profile)
 // ══════════════════════════════════════════
 let activeCat='all';
-let completed=JSON.parse(localStorage.getItem('fc_done')||'[]');
-let xp=parseInt(localStorage.getItem('fc_xp')||'0');
-let earnedBadges=JSON.parse(localStorage.getItem('fc_badges')||'[]');
-let customExercises=JSON.parse(localStorage.getItem('fc_custom')||'[]');
+let xp=0, completed=[], earnedBadges=[], customExercises=[];
 let parentMode=false;
 let pinInput='';
 let settings=JSON.parse(localStorage.getItem('fc_settings')||'{"showLocked":true}');
@@ -586,13 +904,8 @@ let editingId=null;
 const DEFAULT_PIN='1234';
 function getPin(){return localStorage.getItem('fc_pin')||DEFAULT_PIN;}
 
-function save(){
-  localStorage.setItem('fc_done',JSON.stringify(completed));
-  localStorage.setItem('fc_xp',String(xp));
-  localStorage.setItem('fc_badges',JSON.stringify(earnedBadges));
-  localStorage.setItem('fc_custom',JSON.stringify(customExercises));
-  localStorage.setItem('fc_settings',JSON.stringify(settings));
-}
+// load active profile data into runtime
+loadActiveProfile();
 
 // ══════════════════════════════════════════
 //  ALL EXERCISES (built-in + custom)
@@ -896,6 +1209,8 @@ function openParentPanel(){
   renderTabs();renderExercises();
   updateParentStats();
   renderCustomList();
+  renderProfilesBar();
+  updateStorageInfo();
 }
 function closeParentPanel(){
   parentMode=false;
@@ -907,17 +1222,24 @@ function closeParentPanel(){
 
 function updateParentStats(){
   const all=getAllExercises();
-  const totalDone=completed.length;
-  const totalAll=all.length;
-  const catC={ballTouch:0,dribbling:0,agility:0,coordination:0,custom:0};
-  completed.forEach(id=>{const ex=all.find(e=>e.id===id);if(ex)catC[ex.cat]=(catC[ex.cat]||0)+1;});
-  const streak=parseInt(localStorage.getItem('fc_streak')||'0');
   document.getElementById('ppStats').innerHTML=`
-    <div class="pp-stat"><div class="pp-stat-val">${totalDone}/${totalAll}</div><div class="pp-stat-lbl">Splněno celkem</div></div>
+    <div class="pp-stat"><div class="pp-stat-val">${completed.length}/${all.length}</div><div class="pp-stat-lbl">Splněno celkem</div></div>
     <div class="pp-stat"><div class="pp-stat-val">${xp}</div><div class="pp-stat-lbl">XP bodů</div></div>
     <div class="pp-stat"><div class="pp-stat-val">${getCurrentBelt().icon} ${getBeltIdx()}</div><div class="pp-stat-lbl">Aktuální pás</div></div>
     <div class="pp-stat"><div class="pp-stat-val">${earnedBadges.length}/${BADGES.length}</div><div class="pp-stat-lbl">Odznaky</div></div>
   `;
+  const pl=document.getElementById('ppProfilesList');
+  if(pl){
+    pl.innerHTML=profilesData.list.map(p=>`
+      <div class="custom-item">
+        <div class="custom-item-name">${p.avatar} ${p.name}${p.id===activeProfileId?' ✔ aktivní':''}</div>
+        <div class="custom-item-btns">
+          ${p.id!==activeProfileId?`<button class="ci-btn edit" onclick="switchProfile('${p.id}')">▶</button>`:''}
+          <button class="ci-btn edit" onclick="openProfEditor('${p.id}')">✏️</button>
+        </div>
+      </div>`).join('');
+  }
+  updateStorageInfo();
 }
 
 function toggleLockedSetting(){
@@ -1033,25 +1355,28 @@ function deleteCustom(e,id){
 // ══════════════════════════════════════════
 function resetAll(){
   SFX.click();
-  if(!confirm('Opravdu chceš začít znovu?\nXP, splnění a odznaky budou vymazány.\n(Vlastní cvičení zůstanou.)'))return;
+  if(!confirm('Opravdu chceš začít znovu?\nXP, splnění a odznaky tohoto hráče budou vymazány.\n(Vlastní cvičení zůstanou.)'))return;
   completed=[];xp=0;earnedBadges=[];
-  localStorage.removeItem('fc_done');localStorage.removeItem('fc_xp');localStorage.removeItem('fc_badges');
+  saveAll();
   renderExercises();updateBeltPanel();
   if(parentMode)updateParentStats();
 }
 
 // ══════════════════════════════════════════
-//  NAME
+//  NAME INPUT → saves to active profile
 // ══════════════════════════════════════════
 const ni=document.getElementById('nameInput');
-const sn=localStorage.getItem('fc_name');if(sn)ni.value=sn;
-ni.addEventListener('input',()=>localStorage.setItem('fc_name',ni.value));
+ni.addEventListener('input',()=>{
+  const p=getActiveProfile(); p.name=ni.value;
+  saveProfiles(profilesData); renderProfilesBar();
+});
 
 // ══════════════════════════════════════════
 //  INIT
 // ══════════════════════════════════════════
 buildNumpad();
 checkBadges();
+renderProfilesBar();
 renderTabs();
 renderExercises();
 updateBeltPanel();
